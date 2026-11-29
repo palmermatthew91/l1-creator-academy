@@ -49,7 +49,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; margin-inline: -16px; padding-inline: 16px; background: rgba(243,246,251,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .nav .wrap { max-width: 1120px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: block; line-height: 0; }
-.brand img { height: 70px; width: auto; }
+.brand img { height: 46px; width: auto; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.brand:hover img { transform: rotate(-4deg) scale(1.06); }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; margin-inline: -16px; padding-inline: 16px; padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 88px); background:
@@ -143,7 +144,7 @@ footer .wrap { max-width: 1120px; display: flex; flex-wrap: wrap; justify-conten
   .tabs a { font-size: .92rem; }
   .tabs svg { display: none; }
 }
-@media (max-width: 560px) { .nav .btn.sm { display: none; } .nav .wrap { justify-content: center; } }
+@media (max-width: 560px) { .nav .btn.sm { display: none; } .tabs { gap: 16px; } .tabs a { font-size: .86rem; } }
 
 /* ===== Motion layer ===== */
 .btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, translate .35s cubic-bezier(.2,.8,.2,1); }
@@ -292,7 +293,7 @@ h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both
   .byline { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .byline img { width: 150px; height: 150px; }
   .nav .wrap { height: 60px; }
-  .brand img { height: 56px; }
+  .brand img { height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
