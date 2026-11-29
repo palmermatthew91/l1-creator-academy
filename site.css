@@ -304,7 +304,7 @@ h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both
   .orbs, .spark { display: none; }
 }
 
-/* ===== Brand Incubator page ===== */
+/* ===== Brand Incubators page ===== */
 .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; margin-top: 10px; }
 .cta-row .btn { margin-top: 0; }
 .link-arrow { font-weight: 700; color: var(--blue-deep); text-decoration: none; }
@@ -360,3 +360,12 @@ h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both
 .opt:hover::before, .price:hover::before { opacity: 1; }
 .opt:hover { transform: translateY(-3px); }
 .jstep.final .stat .big small { color: rgba(255,255,255,.8); }
+
+/* Capacity note (Brand Incubators) */
+.limit { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--surface); box-shadow: var(--card-shadow); font-size: .9rem; font-weight: 600; color: var(--muted); }
+.limit b { color: var(--ink); }
+.limit i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #f5a524; box-shadow: 0 0 0 4px rgba(245,165,36,.2); }
+.limit i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #f5a524; animation: ping 2s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+.cap-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: rgba(13,27,51,.28); font-size: .82rem; font-weight: 800; letter-spacing: .02em; }
+.cap-note svg { width: 16px; height: 16px; }
