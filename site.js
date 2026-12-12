@@ -168,11 +168,19 @@ const CONFIG = {
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* Count-up numbers */
+  /* Creator math: 500 dots, one lit (about 1 in 500 creators is L3+) */
+  const dots = $("dots");
+  if (dots) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 500; i++) { const d = document.createElement("i"); if (i === 287) d.className = "lit"; frag.appendChild(d); }
+    dots.appendChild(frag);
+  }
+
   const countUp = el => {
-    const end = +el.dataset.count, t0 = performance.now(), dur = end > 999 ? 1800 : 1300;
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = end > 999 ? 1800 : 1300;
     const tick = t => {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(end * e).toLocaleString("en-US");
+      el.textContent = (end * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       if (k < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
