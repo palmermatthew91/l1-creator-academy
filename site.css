@@ -357,7 +357,7 @@ h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both
   .opt.ours { order: -1; }
   .price { grid-template-columns: 1fr; }
 }
-.hero-logo.egg { width: min(270px, 58vw); }
+.hero-logo.egg { width: min(330px, 72vw); }
 .opt { transition: box-shadow .3s, transform .3s cubic-bezier(.2,.8,.2,1), opacity .9s cubic-bezier(.2,.8,.2,1), translate .9s cubic-bezier(.2,.8,.2,1); transition-delay: 0s, 0s, var(--d, 0s), var(--d, 0s); }
 .opt::before, .price::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 0%), rgba(26,140,240,.10), transparent 60%); opacity: 0; transition: opacity .3s; }
 .opt:hover::before, .price:hover::before { opacity: 1; }
