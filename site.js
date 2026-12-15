@@ -176,6 +176,19 @@ const CONFIG = {
     dots.appendChild(frag);
   }
 
+  /* Nav: underline the link for the section in view */
+  const navLinks = [...document.querySelectorAll('.tabs a[href^="#"]')];
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const byId = new Map(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
+    const spy = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle("on", a === byId.get(en.target.id)));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    byId.forEach((a, id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
+    const hero = document.getElementById("hero");
+    if (hero) new IntersectionObserver(([en]) => { if (en.isIntersecting) navLinks.forEach(a => a.classList.remove("on")); }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+  }
+
   const countUp = el => {
     const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = end > 999 ? 1800 : 1300;
     const tick = t => {
