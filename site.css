@@ -376,7 +376,7 @@ h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both
 /* ---------- Creator math (incubator) ---------- */
 .math { position: relative; margin-inline: -16px; padding-inline: 16px; background: linear-gradient(180deg, rgba(228,241,254,0) 0%, var(--blue-soft) 22%, var(--blue-soft) 78%, rgba(228,241,254,0) 100%); }
 .math .section-head { margin-bottom: 40px; }
-.math-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.math-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .mstat { padding: 26px 24px; border-radius: 18px; background: #fff; box-shadow: var(--card-shadow); }
 .mstat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .mstat p { margin: 10px 0 0; font-size: 1.02rem; color: var(--muted); }
